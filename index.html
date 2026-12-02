@@ -83,6 +83,71 @@
       50% { opacity: 0; }
     }
 
+    /* Identitas Sekolah & Jurusan di Bagian Atas */
+    .identitas-banner {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeInUp 0.5s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .identitas-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gradient-main);
+    }
+
+    .identitas-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .identitas-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .identitas-teks {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+
+    .identitas-sekolah-teks {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .identitas-jurusan-teks {
+      font-size: 0.92rem;
+      color: var(--cyan-light);
+    }
+
+    .identitas-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+
     /* Header Styling */
     header {
       background: rgba(15, 23, 42, 0.85);
@@ -147,9 +212,9 @@
       position: relative;
     }
 
-    .card:nth-child(2) { animation-delay: 0.2s; }
-    .card:nth-child(3) { animation-delay: 0.4s; }
-    .card:nth-child(4) { animation-delay: 0.6s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+    .card:nth-child(5) { animation-delay: 0.6s; }
 
     .card:hover {
       transform: translateY(-4px) scale(1.01);
@@ -448,6 +513,19 @@
 <body>
 
   <div class="container">
+    <!-- Bagian Identitas Paling Atas: Logo Sekolah + SMK BANJAR ASRI, lalu Logo Jurusan + TEKNIK KOMPUTER DAN JARINGAN -->
+    <div class="identitas-banner">
+      <div class="identitas-row">
+        <img src="logo-sekolah.jpg" alt="Logo SMK Banjar Asri" class="identitas-logo">
+        <div class="identitas-teks identitas-sekolah-teks">SMK BANJAR ASRI</div>
+      </div>
+      <div class="identitas-divider"></div>
+      <div class="identitas-row">
+        <img src="logo-tkj.jpg" alt="Logo Teknik Komputer dan Jaringan" class="identitas-logo">
+        <div class="identitas-teks identitas-jurusan-teks">TEKNIK KOMPUTER DAN JARINGAN</div>
+      </div>
+    </div>
+
     <header>
       <h1><i class="fa-solid fa-folder-tree"></i> <span class="text-gradient">Tutorial Praktik TKJ: File Manajemen Windows</span></h1>
       <p>Panduan interaktif mengelola folder dan berkas melalui File Explorer (GUI) & Command Prompt (CLI).</p>
@@ -589,4 +667,4 @@ rmdir Praktik_TKJ         (Menghapus folder kosong)<span class="cursor-blink"></
   </script>
 
 </body>
-</html>
+  </html>
