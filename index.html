@@ -83,8 +83,8 @@
       50% { opacity: 0; }
     }
 
-    /* Identitas Sekolah & Jurusan di Bagian Atas */
-    .identitas-banner {
+    /* Logo Sekolah & Jurusan di Bagian Atas */
+    .identitas-box {
       background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(59, 130, 246, 0.3);
@@ -99,7 +99,7 @@
       overflow: hidden;
     }
 
-    .identitas-banner::before {
+    .identitas-box::before {
       content: '';
       position: absolute;
       top: 0;
@@ -109,7 +109,7 @@
       background: var(--gradient-main);
     }
 
-    .identitas-row {
+    .identitas-item {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -123,26 +123,25 @@
       border-radius: 12px;
       padding: 4px;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .identitas-teks {
+    .identitas-label {
       font-weight: 800;
       letter-spacing: 0.4px;
       line-height: 1.25;
     }
 
-    .identitas-sekolah-teks {
+    .identitas-label.sekolah {
       font-size: 1.05rem;
       color: var(--text-main);
     }
 
-    .identitas-jurusan-teks {
+    .identitas-label.jurusan {
       font-size: 0.92rem;
       color: var(--cyan-light);
     }
 
-    .identitas-divider {
+    .identitas-garis {
       height: 1px;
       background: rgba(255, 255, 255, 0.08);
       width: 100%;
@@ -513,16 +512,16 @@
 <body>
 
   <div class="container">
-    <!-- Bagian Identitas Paling Atas: Logo Sekolah + SMK BANJAR ASRI, lalu Logo Jurusan + TEKNIK KOMPUTER DAN JARINGAN -->
-    <div class="identitas-banner">
-      <div class="identitas-row">
-        <img src="logo-sekolah.jpg" alt="Logo SMK Banjar Asri" class="identitas-logo">
-        <div class="identitas-teks identitas-sekolah-teks">SMK BANJAR ASRI</div>
+    <!-- Logo Sekolah & Jurusan di Bagian Atas -->
+    <div class="identitas-box">
+      <div class="identitas-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-02-f62cee56-bf9c-4e84-a94c-36a569b86f49.jpg" alt="Logo SMK Banjar Asri" class="identitas-logo">
+        <div class="identitas-label sekolah">SMK BANJAR ASRI</div>
       </div>
-      <div class="identitas-divider"></div>
-      <div class="identitas-row">
-        <img src="logo-tkj.jpg" alt="Logo Teknik Komputer dan Jaringan" class="identitas-logo">
-        <div class="identitas-teks identitas-jurusan-teks">TEKNIK KOMPUTER DAN JARINGAN</div>
+      <div class="identitas-garis"></div>
+      <div class="identitas-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-02-0d58291b-698b-45c5-8758-cb8f706081af.jpg" alt="Logo Teknik Komputer dan Jaringan" class="identitas-logo">
+        <div class="identitas-label jurusan">TEKNIK KOMPUTER DAN JARINGAN</div>
       </div>
     </div>
 
