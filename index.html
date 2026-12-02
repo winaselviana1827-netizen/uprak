@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg-color: #090d16;
-      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-bg: rgba(15, 23, 42, 0.78);
       --purple-neon: #a855f7;
       --blue-neon: #3b82f6;
       --cyan-green-neon: #10b981;
@@ -19,7 +19,7 @@
       
       --gradient-main: linear-gradient(135deg, #a855f7 0%, #3b82f6 50%, #10b981 100%);
       --gradient-text: linear-gradient(90deg, #c084fc, #60a5fa, #34d399);
-      --gradient-border: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.4));
+      --gradient-border: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(59, 130, 246, 0.25), rgba(16, 185, 129, 0.45));
       
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -33,16 +33,20 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-color);
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 60%);
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
       background-attachment: fixed;
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 32px 16px;
       min-height: 100vh;
     }
@@ -56,7 +60,7 @@
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(26px);
       }
       to {
         opacity: 1;
@@ -83,11 +87,17 @@
       50% { opacity: 0; }
     }
 
+    @keyframes shimmerLine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     /* Logo Sekolah & Jurusan di Bagian Atas */
     .identitas-box {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 20px;
       padding: 20px 24px;
       margin-bottom: 20px;
@@ -97,6 +107,7 @@
       animation: fadeInUp 0.5s ease-out forwards;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
     }
 
     .identitas-box::before {
@@ -107,12 +118,19 @@
       width: 100%;
       height: 3px;
       background: var(--gradient-main);
+      background-size: 200% 200%;
+      animation: shimmerLine 5s ease infinite;
     }
 
     .identitas-item {
       display: flex;
       align-items: center;
       gap: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .identitas-item:hover {
+      transform: translateX(4px);
     }
 
     .identitas-logo {
@@ -123,6 +141,7 @@
       border-radius: 12px;
       padding: 4px;
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .identitas-label {
@@ -143,21 +162,22 @@
 
     .identitas-garis {
       height: 1px;
-      background: rgba(255, 255, 255, 0.08);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
       width: 100%;
     }
 
     /* Header Styling */
     header {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(168, 85, 247, 0.3);
+      border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 20px;
-      padding: 36px 28px;
-      margin-bottom: 28px;
+      padding: 34px 28px;
+      margin-bottom: 20px;
       animation: fadeInUp 0.6s ease-out forwards, floatHeader 6s ease-in-out infinite 0.6s;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 14px 35px -12px rgba(0, 0, 0, 0.6);
     }
 
     header::before {
@@ -168,6 +188,31 @@
       width: 100%;
       height: 4px;
       background: var(--gradient-main);
+      background-size: 200% 200%;
+      animation: shimmerLine 5s ease infinite;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+    }
+
+    .pill-badge.green {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
     }
 
     .text-gradient {
@@ -196,28 +241,64 @@
       font-size: 1rem;
     }
 
+    /* Quick Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+      animation: fadeInUp 0.6s ease-out 0.15s both;
+    }
+
+    .nav-chip {
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-chip i {
+      color: var(--cyan-green-neon);
+    }
+
+    .nav-chip:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: rgba(30, 41, 59, 0.92);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.2);
+    }
+
     /* Card Section Styling */
     .card {
       background-color: var(--card-bg);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
       padding: 30px;
       margin-bottom: 28px;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       opacity: 0;
       animation: fadeInUp 0.6s ease-out forwards;
       position: relative;
     }
 
-    .card:nth-child(3) { animation-delay: 0.2s; }
-    .card:nth-child(4) { animation-delay: 0.4s; }
-    .card:nth-child(5) { animation-delay: 0.6s; }
+    .card:nth-child(4) { animation-delay: 0.15s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+    .card:nth-child(6) { animation-delay: 0.45s; }
+    .card:nth-child(7) { animation-delay: 0.6s; }
 
     .card:hover {
       transform: translateY(-4px) scale(1.01);
-      border-color: rgba(59, 130, 246, 0.4);
+      border-color: rgba(59, 130, 246, 0.45);
       box-shadow: 0 15px 35px -10px rgba(168, 85, 247, 0.25), 0 0 15px rgba(16, 185, 129, 0.15);
     }
 
@@ -254,6 +335,41 @@
 
     li b {
       color: #e2e8f0;
+    }
+
+    /* Info Grid Materi Tambahan */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .info-box {
+      background: rgba(9, 13, 22, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .info-box:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .info-box h3 {
+      font-size: 0.98rem;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
     }
 
     /* Keyboard Badge / Inline Code */
@@ -325,7 +441,7 @@
       font-family: 'Fira Code', monospace;
       font-size: 0.9rem;
       overflow-x: auto;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .cursor-blink {
@@ -526,11 +642,22 @@
     </div>
 
     <header>
+      <div class="badge-row">
+        <span class="pill-badge"><i class="fa-solid fa-network-wired"></i> Praktik TKJ</span>
+        <span class="pill-badge green"><i class="fa-solid fa-bolt"></i> Web Dinamis + Supabase</span>
+      </div>
       <h1><i class="fa-solid fa-folder-tree"></i> <span class="text-gradient">Tutorial Praktik TKJ: File Manajemen Windows</span></h1>
       <p>Panduan interaktif mengelola folder dan berkas melalui File Explorer (GUI) & Command Prompt (CLI).</p>
     </header>
 
-    <section class="card">
+    <nav class="quick-nav" aria-label="Navigasi Cepat">
+      <a href="#sec-gui" class="nav-chip"><i class="fa-solid fa-desktop"></i> 1. GUI Explorer</a>
+      <a href="#sec-cli" class="nav-chip"><i class="fa-solid fa-terminal"></i> 2. CMD / CLI</a>
+      <a href="#sec-atribut" class="nav-chip"><i class="fa-solid fa-shield-halved"></i> 3. Atribut & Praktik</a>
+      <a href="#sec-komentar" class="nav-chip"><i class="fa-solid fa-comments"></i> 4. Komentar</a>
+    </nav>
+
+    <section id="sec-gui" class="card">
       <h2><i class="fa-solid fa-desktop"></i> <span class="text-gradient">1. File Manajemen Menggunakan File Explorer (GUI)</span></h2>
       <ol>
         <li>Tekan tombol <b>Windows + E</b> untuk membuka jendela <b>File Explorer</b>.</li>
@@ -544,10 +671,11 @@
         <li><code>Ctrl + V</code> : Menempelkan (Paste) hasil salinan/pindahan.</li>
         <li><code>F2</code> : Mengubah nama (Rename) file atau folder.</li>
         <li><code>Delete</code> : Menghapus file atau folder ke Recycle Bin.</li>
+        <li><code>Shift + Delete</code> : Menghapus file atau folder secara permanen.</li>
       </ul>
     </section>
 
-    <section class="card">
+    <section id="sec-cli" class="card">
       <h2><i class="fa-solid fa-terminal"></i> <span class="text-gradient">2. File Manajemen Menggunakan Command Prompt (CLI)</span></h2>
       <p style="margin-bottom: 12px; color: #cbd5e1;">Buka <b>CMD</b> (Windows + R &rarr; ketik <code>cmd</code>), lalu gunakan perintah dasar berikut:</p>
       
@@ -558,112 +686,24 @@
           <span class="dot dot-green"></span>
           <span class="terminal-title">Command Prompt - C:\Windows\system32\cmd.exe</span>
         </div>
-        <pre>D:                        (Pindah ke drive D)
-mkdir Praktik_TKJ         (Membuat folder baru bernama Praktik_TKJ)
-cd Praktik_TKJ            (Masuk ke dalam folder Praktik_TKJ)
-dir                       (Menampilkan daftar isi folder)
-copy tugas.txt backup.txt (Menyalin file tugas.txt menjadi backup.txt)
-del backup.txt            (Menghapus file backup.txt)
-cd ..                     (Kembali ke folder sebelumnya)
-rmdir Praktik_TKJ         (Menghapus folder kosong)<span class="cursor-blink"></span></pre>
+        <pre>D:                              (Pindah ke drive D)
+mkdir Praktik_TKJ               (Membuat folder baru bernama Praktik_TKJ)
+cd Praktik_TKJ                  (Masuk ke dalam folder Praktik_TKJ)
+dir                             (Menampilkan daftar isi folder)
+echo Halo TKJ > tugas.txt       (Membuat file tugas.txt berisi teks)
+copy tugas.txt backup.txt       (Menyalin file tugas.txt menjadi backup.txt)
+ren backup.txt salinan.txt      (Mengubah nama file backup.txt menjadi salinan.txt)
+del salinan.txt                 (Menghapus file salinan.txt)
+cd ..                           (Kembali ke folder sebelumnya)
+rmdir /s /q Praktik_TKJ         (Menghapus folder beserta isinya)<span class="cursor-blink"></span></pre>
       </div>
     </section>
 
-    <section class="card">
-      <h2><i class="fa-solid fa-comments"></i> <span class="text-gradient">Form Pertanyaan / Komentar</span></h2>
-      <form id="formKomentar">
-        <div class="form-group">
-          <label for="nama">Nama Siswa:</label>
-          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
-        </div>
-        <div class="form-group">
-          <label for="pesan">Pertanyaan / Catatan:</label>
-          <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan atau catatan kamu di sini..." required></textarea>
-        </div>
-        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Kirim Komentar</button>
-      </form>
-      <div id="status"></div>
+    <section id="sec-atribut" class="card">
+      <h2><i class="fa-solid fa-shield-halved"></i> <span class="text-gradient">3. Atribut File, Penamaan Rapi & Kebiasaan Praktik</span></h2>
+      <p style="margin-bottom: 12px; color: #cbd5e1;">Catatan penting saat mengelola file praktik maupun konfigurasi di Windows:</p>
 
-      <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
-        <i class="fa-solid fa-list-ul" style="color: var(--cyan-light);"></i> Daftar Komentar Masuk:
-      </h3>
-      <ul id="daftarKomentar" class="komentar-list">
-        <li class="komentar-item"><span>Memuat komentar...</span></li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 Modul Praktik TKJ &bull; All Rights Reserved</p>
-    </footer>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseUrl = 'https://ilmgebadjelbegcikdmw.supabase.co';
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsbWdlYmFkamVsYmVnY2lrZG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNDczNzcsImV4cCI6MjExMDgyMzM3N30.LfersSdCsyo62IJ9fyi2MKwlIe9N_0F1V7yJy5Y7wM8';
-    const db = supabase.createClient(supabaseUrl, supabaseKey);
-
-    async function muatKomentar() {
-      const daftarEl = document.getElementById('daftarKomentar');
-      const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
-
-      if (error) { 
-        daftarEl.innerHTML = `<li class="komentar-item" style="border-color: rgba(239, 68, 68, 0.4);"><span>Error: ${error.message}</span></li>`; 
-        return; 
-      }
-      if (!data || data.length === 0) { 
-        daftarEl.innerHTML = `<li class="komentar-item"><span>Belum ada komentar.</span></li>`; 
-        return; 
-      }
-
-      daftarEl.innerHTML = '';
-      data.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'komentar-item';
-        li.innerHTML = `<b><i class="fa-solid fa-user-astronaut"></i> ${escapeHtml(item.nama)}</b><span>${escapeHtml(item.pesan)}</span>`;
-        daftarEl.appendChild(li);
-      });
-    }
-
-    function escapeHtml(text) {
-      if (!text) return '';
-      return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const namaInput = document.getElementById('nama').value.trim();
-      const pesanInput = document.getElementById('pesan').value.trim();
-      const statusEl = document.getElementById('status');
-
-      statusEl.className = 'info';
-      statusEl.innerText = "Mengirim data...";
-
-      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
-
-      if (error) {
-        statusEl.className = 'error';
-        statusEl.innerText = "Gagal mengirim: " + error.message;
-      } else {
-        statusEl.className = 'success';
-        statusEl.innerText = "Berhasil! Komentar tersimpan.";
-        document.getElementById('formKomentar').reset();
-        muatKomentar();
-        
-        setTimeout(() => {
-          statusEl.className = '';
-          statusEl.style.display = 'none';
-        }, 4000);
-      }
-    });
-
-    muatKomentar();
-  </script>
-
-</body>
-  </html>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3><i class="fa-solid fa-eye-slash"></i> Hidden & Read-Only</h3>
+          <p>Gunakan <b>Properties &rarr; Hidden</b> unt
